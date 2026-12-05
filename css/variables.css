@@ -1,0 +1,103 @@
+/* ==========================================================================
+   FINORA Design System – Tokens (4px grid, neutral ramp, forest & lime accent)
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent */
+  --color-dark-forest: #073D32;
+  --color-forest-green: #0E4D40;
+  --color-emerald: #15803D;
+  --color-lime: #9BE86A;
+  --color-lime-hover: #8AD957;
+  --color-light-green: #EBF5E6;
+  --color-mint-tint: #F4F9F1;
+
+  /* Neutral Ramp (Archival Paper / Stone) */
+  --color-page-bg: #F2F3F1;
+  --color-workspace: #F7F8F6;
+  --color-white: #FFFFFF;
+  --color-surface-subtle: #EFEFED;
+  --color-surface-hover: #E7E8E5;
+
+  /* Typography Roles (3 roles) */
+  --color-text-primary: #141715;
+  --color-text-secondary: #5C635E;
+  --color-text-muted: #848C86;
+  --color-text-inverse: #FFFFFF;
+
+  /* Hairline Borders */
+  --color-border: rgba(20, 23, 21, 0.08);
+  --color-border-strong: rgba(20, 23, 21, 0.14);
+
+  /* Semantic Status */
+  --color-success: #15803D;
+  --color-success-bg: #EAF5EC;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FCECEC;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3E2;
+  --color-info: #1D4ED8;
+  --color-info-bg: #EFF6FF;
+
+  /* Typography */
+  --font-family-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-size-2xs: 0.6875rem;   /* 11px */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.8125rem;    /* 13px */
+  --font-size-base: 0.875rem;   /* 14px */
+  --font-size-md: 1rem;         /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.375rem;     /* 22px */
+  --font-size-2xl: 1.75rem;     /* 28px */
+  --font-size-3xl: 2.25rem;     /* 36px */
+  --font-size-hero: 2.5rem;     /* 40px */
+
+  /* Font Weights (400, 500, rare 600) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* 4px Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+
+  /* Nested Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Neutral Shadows (Light Mode) */
+  --shadow-shell: 0 8px 32px rgba(20, 23, 21, 0.06);
+  --shadow-card: 0 1px 3px rgba(20, 23, 21, 0.04);
+  --shadow-dropdown: 0 8px 24px rgba(20, 23, 21, 0.10);
+  --shadow-modal: 0 20px 40px rgba(20, 23, 21, 0.14);
+
+  /* Layout Dimensions (4px grid) */
+  --topbar-height: 56px;
+  --rail-width: 56px;
+  --shell-max-width: 1480px;
+
+  /* Motion (single curve) */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 150ms var(--ease-standard);
+  --transition-base: 220ms var(--ease-standard);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-topbar: 50;
+  --z-modal: 100;
+  --z-toast: 120;
+}

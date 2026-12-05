@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — FINORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/navigation.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/cards.css" />
+  <link rel="stylesheet" href="../css/charts.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modals.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-page="analytics" data-base-path="../">
+  <div class="finora-shell">
+    <header id="finora-topbar" class="topbar"></header>
+    <div class="workspace-body">
+      <aside id="finora-rail" class="left-rail"></aside>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-header__title-group">
+            <h1 class="page-header__title">Financial Analytics</h1>
+            <p class="page-header__subtitle">Dynamic income, spending trends, savings rate, and net worth allocation</p>
+          </div>
+          <div class="page-header__actions">
+            <div class="filter-pills">
+              <button type="button" class="filter-pill" data-analytics-period="weekly">Weekly</button>
+              <button type="button" class="filter-pill is-active" data-analytics-period="monthly">Monthly</button>
+              <button type="button" class="filter-pill" data-analytics-period="quarterly">Quarterly</button>
+              <button type="button" class="filter-pill" data-analytics-period="yearly">Yearly</button>
+              <button type="button" class="filter-pill" data-analytics-period="custom">Custom</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="analytics-custom-range" class="panel" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="fw-semibold" style="font-size:13px;">Custom Date Range:</span>
+          <input type="date" id="analytics-start-date" class="form-control" style="width:auto;" />
+          <span>to</span>
+          <input type="date" id="analytics-end-date" class="form-control" style="width:auto;" />
+        </div>
+
+        <div class="grid-4">
+          <div class="panel"><div class="panel__subtitle">Total Income</div><div id="ana-income" class="kpi-value text-success">₹0</div></div>
+          <div class="panel"><div class="panel__subtitle">Total Spending</div><div id="ana-spending" class="kpi-value text-danger">₹0</div></div>
+          <div class="panel"><div class="panel__subtitle">Savings Rate</div><div id="ana-savings-rate" class="kpi-value">0%</div></div>
+          <div class="panel"><div class="panel__subtitle">Avg Transaction Spend</div><div id="ana-avg-spend" class="kpi-value">₹0</div></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <section class="panel">
+            <div class="panel__header"><h2 class="panel__title">Income vs Expenses Cashflow</h2></div>
+            <div class="chart-container chart-container--tall"><canvas id="analytics-cashflow-chart"></canvas></div>
+          </section>
+          <section class="panel">
+            <div class="panel__header"><h2 class="panel__title">Category-Wise Spending</h2></div>
+            <div class="chart-container chart-container--tall"><canvas id="analytics-category-chart"></canvas></div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel__header"><h2 class="panel__title">Spending Trend</h2></div>
+            <div class="chart-container"><canvas id="analytics-trend-chart"></canvas></div>
+          </section>
+          <section class="panel">
+            <div class="panel__header"><h2 class="panel__title">Net Worth Allocation</h2></div>
+            <div class="chart-container"><canvas id="analytics-networth-chart"></canvas></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <nav id="finora-mobile-nav" class="mobile-nav"></nav>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.11/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+/* ==========================================================================
+   FINORA Overview Dashboard – Calm Ledger Composition
+   ========================================================================== */
+
+.dashboard-upper {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.02fr) minmax(300px, 1.12fr) minmax(360px, 1.38fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.dashboard-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+/* ---- Column 1: Personal Balance & Mini Widgets ---- */
+.balance-hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.balance-hero__greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.balance-hero__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-dark-forest);
+  color: #FFFFFF;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balance-hero__hi {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.balance-hero__amount-wrap {
+  margin-top: var(--space-2);
+}
+
+.balance-hero__amount {
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.balance-hero__delta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+}
+
+.balance-hero__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* Mini 2x2 Widget Grid inside Balance Hero */
+.mini-widgets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.mini-widget {
+  background-color: var(--color-workspace);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 112px;
+  transition: border-color var(--transition-fast);
+}
+
+.mini-widget:hover {
+  border-color: var(--color-border-strong);
+}
+
+.mini-widget__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mini-widget__icons {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+}
+
+.mini-widget__icons svg,
+.mini-widget__icon-box svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.mini-widget__icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.mini-widget__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.mini-widget__sub {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-secondary);
+}
+
+.mini-widget__trend {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-success);
+}
+
+/* Mini Bar Sparkline */
+.mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 24px;
+}
+
+.mini-bars span {
+  flex: 1;
+  border-radius: 2px;
+  background-color: var(--color-dark-forest);
+  opacity: 0.72;
+}
+
+[data-theme="dark"] .mini-bars span {
+  background-color: var(--color-lime);
+}
+
+/* This Month Highlighted Mini Card (Solid, no gradient) */
+.this-month-card {
+  background-color: var(--color-light-green);
+  border-color: rgba(7, 61, 50, 0.14);
+}
+
+.this-month-card__title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-forest);
+}
+
+[data-theme="dark"] .this-month-card__title {
+  color: var(--color-lime);
+}
+
+.this-month-card__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 64px;
+  margin-top: auto;
+}
+
+.this-month-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.this-month-bar-pill {
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+}
+
+.this-month-bar-fill {
+  width: 100%;
+  background-color: var(--color-dark-forest);
+  border-radius: 4px 4px 2px 2px;
+}
+
+[data-theme="dark"] .this-month-bar-fill {
+  background-color: var(--color-lime);
+}
+
+/* Stacked Receive + Masked Card Mini Column */
+.mini-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mini-stack__item {
+  flex: 1;
+  background-color: var(--color-workspace);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  transition: border-color var(--transition-fast);
+}
+
+.mini-stack__item:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* ---- Column 2: 2x2 Summary Cards + Net Worth ---- */
+.middle-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.summary-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.summary-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast);
+}
+
+.summary-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.summary-card--featured {
+  background-color: var(--color-light-green);
+  border-color: rgba(7, 61, 50, 0.16);
+}
+
+.summary-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.summary-card__title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.summary-card--featured .summary-card__title {
+  color: var(--color-dark-forest);
+}
+
+.summary-card__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.summary-card--featured .summary-card__icon {
+  background-color: var(--color-white);
+  border-color: rgba(7, 61, 50, 0.12);
+  color: var(--color-dark-forest);
+}
+
+.summary-card__icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.summary-card__value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.summary-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-secondary);
+}
+
+/* Net Worth Card */
+.networth-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.networth-body {
+  display: grid;
+  grid-template-columns: 1fr 148px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.networth-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.networth-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.networth-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.networth-chart-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto;
+}
+
+.networth-chart-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.networth-chart-center__label {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-secondary);
+}
+
+.networth-chart-center__value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.networth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  width: fit-content;
+}
+
+.networth-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.5;
+}
+
+/* ---- Column 3: Ledger Assistant + Balance & Cards ---- */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.ai-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-2);
+}
+
+.ai-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-dark-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .ai-badge-icon {
+  color: var(--color-lime);
+}
+
+.ai-badge-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.ai-hero__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.ai-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-workspace);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ai-chip:hover {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.ai-chat-feed {
+  max-height: 148px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.ai-chat-feed:empty {
+  display: none;
+}
+
+.ai-msg {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+  max-width: 92%;
+  position: relative;
+}
+
+.ai-msg--user {
+  align-self: flex-end;
+  background-color: var(--color-dark-forest);
+  color: #FFFFFF;
+}
+
+.ai-msg--bot {
+  align-self: flex-start;
+  background-color: var(--color-workspace);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.ai-msg__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.ai-msg__copy {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.ai-msg__copy svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.5;
+}
+
+.ai-msg__copy:hover {
+  color: var(--color-text-primary);
+}
+
+.ai-input-box {
+  background-color: var(--color-workspace);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ai-input-box__field {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.ai-input-box__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ai-input-box__tags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.ai-tag-pill {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.ai-input-box__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Balance & Bank Cards Panel */
+.cards-panel__total-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.cards-panel__total-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.bank-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* ---- Bottom Row: Cashflow + Recent Transactions ---- */
+.cashflow-header-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.cashflow-total__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.cashflow-total__value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.cashflow-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-primary);
+}
+
+.cashflow-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cashflow-legend__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}

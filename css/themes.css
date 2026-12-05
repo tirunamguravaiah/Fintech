@@ -1,0 +1,50 @@
+/* ==========================================================================
+   FINORA Themes – Neutral Graphite Dark Mode
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --color-page-bg: #111211;
+  --color-workspace: #161817;
+  --color-white: #1C1E1D;
+  --color-surface-subtle: #232624;
+  --color-surface-hover: #2A2D2B;
+
+  --color-text-primary: #F2F3F2;
+  --color-text-secondary: #9CA39E;
+  --color-text-muted: #6E7570;
+
+  --color-border: rgba(242, 243, 242, 0.08);
+  --color-border-strong: rgba(242, 243, 242, 0.14);
+
+  --color-light-green: #1A2D24;
+  --color-mint-tint: #17251E;
+  --color-success-bg: rgba(21, 128, 61, 0.18);
+  --color-danger-bg: rgba(185, 28, 28, 0.18);
+  --color-warning-bg: rgba(180, 83, 9, 0.18);
+  --color-info-bg: rgba(29, 78, 216, 0.18);
+
+  /* Dark mode relies on surface steps & hairlines, not shadows */
+  --shadow-shell: none;
+  --shadow-card: none;
+  --shadow-dropdown: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .summary-card--featured,
+[data-theme="dark"] .btn-lime {
+  color: #073D32;
+}
+
+[data-theme="dark"] .summary-card--featured .summary-card__title,
+[data-theme="dark"] .summary-card--featured .summary-card__value,
+[data-theme="dark"] .summary-card--featured .summary-card__icon {
+  color: #073D32;
+}
+
+[data-theme="dark"] .this-month-card {
+  color: #073D32;
+}
+
+[data-theme="dark"] .bank-card__visual {
+  background-color: #0A2E26;
+}

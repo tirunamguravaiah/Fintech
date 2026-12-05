@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINORA — Personal Financial Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- FINORA Design System & Stylesheets -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/navigation.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/cards.css" />
+  <link rel="stylesheet" href="./css/charts.css" />
+  <link rel="stylesheet" href="./css/tables.css" />
+  <link rel="stylesheet" href="./css/forms.css" />
+  <link rel="stylesheet" href="./css/modals.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="overview" data-base-path="./">
+  <div class="finora-shell">
+    <!-- Top Horizontal Navigation -->
+    <header id="finora-topbar" class="topbar"></header>
+
+    <div class="workspace-body">
+      <!-- Slim Left Vertical Icon Rail -->
+      <aside id="finora-rail" class="left-rail"></aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <!-- Upper 3-Column Overview -->
+        <section class="dashboard-upper" aria-label="Financial Overview">
+          <!-- Column 1: Personal Balance & Quick Summary -->
+          <article class="panel balance-hero-panel">
+            <div>
+              <div class="balance-hero__greeting">
+                <div class="balance-hero__avatar">FN</div>
+                <span id="hero-greeting-name" class="balance-hero__hi">Personal Ledger</span>
+              </div>
+              <div class="balance-hero__amount-wrap">
+                <div id="hero-total-balance" class="balance-hero__amount tabular-nums">₹0</div>
+                <div id="hero-balance-delta" class="balance-hero__delta">+₹0 inflow this month</div>
+              </div>
+            </div>
+
+            <div class="balance-hero__actions">
+              <button type="button" id="btn-hero-transfer" class="btn btn-primary btn-lg">
+                <span>Transfer</span>
+                <i data-lucide="arrow-left-right"></i>
+              </button>
+              <button type="button" id="btn-hero-add" class="btn btn-lime btn-lg">
+                <span>Add</span>
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+
+            <!-- 2x2 Mini Financial Widgets -->
+            <div class="mini-widgets-grid">
+              <!-- Widget 1: Fiat Wallets -->
+              <div class="mini-widget">
+                <div class="mini-widget__top">
+                  <div class="mini-widget__icon-box"><i data-lucide="globe"></i></div>
+                  <span class="mini-widget__sub mono">INR · USD · EUR</span>
+                </div>
+                <div class="mini-bars" aria-hidden="true">
+                  <span style="height:40%"></span>
+                  <span style="height:75%"></span>
+                  <span style="height:55%"></span>
+                  <span style="height:90%"></span>
+                  <span style="height:60%"></span>
+                  <span style="height:85%"></span>
+                  <span style="height:50%"></span>
+                </div>
+                <div>
+                  <div class="mini-widget__label">Fiat Wallets</div>
+                  <div class="mini-widget__trend">+0.84% vs last mo</div>
+                </div>
+              </div>
+
+              <!-- Widget 2: Reserve -->
+              <div class="mini-widget">
+                <div class="mini-widget__top">
+                  <div class="mini-widget__icon-box"><i data-lucide="shield-check"></i></div>
+                  <span class="mini-widget__sub mono">USDT</span>
+                </div>
+                <svg viewBox="0 0 100 28" width="100%" height="26" fill="none" aria-hidden="true">
+                  <path d="M2 22 C18 20, 26 10, 42 14 C56 17, 68 6, 98 4" stroke="var(--color-emerald)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="mini-widget__label tabular-nums">₹1,96,500</div>
+                  <div class="mini-widget__trend">+1.24% vs last mo</div>
+                </div>
+              </div>
+
+              <!-- Widget 3: This Month Highlight -->
+              <div class="mini-widget this-month-card">
+                <div class="this-month-card__title">This month</div>
+                <div class="this-month-card__bars">
+                  <div class="this-month-bar-col">
+                    <span id="mini-income-pill" class="this-month-bar-pill">₹0</span>
+                    <div class="this-month-bar-fill" style="height:44px;"></div>
+                  </div>
+                  <div class="this-month-bar-col">
+                    <span id="mini-expense-pill" class="this-month-bar-pill">₹0</span>
+                    <div class="this-month-bar-fill" style="height:28px;opacity:0.75;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Widget 4: Receive & Masked Card -->
+              <div class="mini-stack">
+                <a href="./pages/transactions.html" class="mini-stack__item">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="mini-widget__icon-box"><i data-lucide="arrow-down-left"></i></span>
+                    <div>
+                      <div class="mini-widget__label">Receive</div>
+                      <div class="mini-widget__sub">Direct pay</div>
+                    </div>
+                  </div>
+                </a>
+                <a href="./pages/account.html" class="mini-stack__item">
+                  <span class="tx-card-badge">VISA</span>
+                  <div style="text-align:right;">
+                    <div class="mini-widget__label mono">•••• 1458</div>
+                    <div class="mini-widget__sub">Vault</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 2: 2x2 Summary Cards + Net Worth Donut -->
+          <div class="middle-column">
+            <div class="summary-grid-2x2">
+              <div class="summary-card summary-card--featured">
+                <div class="summary-card__head">
+                  <span class="summary-card__title">Net cashflow</span>
+                  <span class="summary-card__icon"><i data-lucide="wallet"></i></span>
+                </div>
+                <div id="summary-earning" class="summary-card__value tabular-nums">₹0</div>
+                <div class="summary-card__meta">
+                  <span class="badge badge--success">+8%</span>
+                  <span>vs last month</span>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-card__head">
+                  <span class="summary-card__title">Total spending</span>
+                  <span class="summary-card__icon"><i data-lucide="credit-card"></i></span>
+                </div>
+                <div id="summary-spending" class="summary-card__value tabular-nums">₹0</div>
+                <div class="summary-card__meta">
+                  <span class="badge badge--danger">-7%</span>
+                  <span>vs last month</span>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-card__head">
+                  <span class="summary-card__title">Total income</span>
+                  <span class="summary-card__icon"><i data-lucide="trending-up"></i></span>
+                </div>
+                <div id="summary-income" class="summary-card__value tabular-nums">₹0</div>
+                <div class="summary-card__meta">
+                  <span class="badge badge--success">+3%</span>
+                  <span>vs last month</span>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-card__head">
+                  <span class="summary-card__title">Business revenue</span>
+                  <span class="summary-card__icon"><i data-lucide="briefcase"></i></span>
+                </div>
+                <div id="summary-revenue" class="summary-card__value tabular-nums">₹0</div>
+                <div class="summary-card__meta">
+                  <span class="badge badge--success">+4%</span>
+                  <span>vs last month</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Net Worth Donut Card -->
+            <article class="panel networth-panel">
+              <div class="panel__header panel__header--compact">
+                <h2 class="panel__title">Net worth</h2>
+              </div>
+              <div class="networth-body">
+                <div>
+                  <div id="networth-legend" class="networth-legend"></div>
+                  <div class="networth-pill">
+                    <span>+12% vs last quarter</span>
+                    <i data-lucide="arrow-up-right"></i>
+                  </div>
+                </div>
+                <div class="networth-chart-wrap">
+                  <canvas id="networth-donut-chart"></canvas>
+                  <div class="networth-chart-center">
+                    <span class="networth-chart-center__label">Total net worth</span>
+                    <span id="networth-center-value" class="networth-chart-center__value tabular-nums">₹0</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 3: Ledger Assistant + Balance & Bank Cards -->
+          <div class="right-column">
+            <!-- Ledger Assistant Panel -->
+            <article class="panel ai-panel">
+              <div class="panel__header panel__header--compact">
+                <h2 class="panel__title">Ledger assistant</h2>
+                <button type="button" id="ai-clear-btn" class="icon-btn" title="Clear conversation" aria-label="Clear conversation">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+              </div>
+
+              <div class="ai-hero">
+                <div class="ai-badge-icon" aria-hidden="true">
+                  <i data-lucide="message-square"></i>
+                </div>
+                <div class="ai-hero__title">Query your local ledger</div>
+                <div class="ai-suggestions">
+                  <button type="button" class="ai-chip" data-ai-prompt="Show my cashflow">Show cashflow</button>
+                  <button type="button" class="ai-chip" data-ai-prompt="Help me set a savings goal">Savings goal</button>
+                  <button type="button" class="ai-chip" data-ai-prompt="Forecast my balance">Balance forecast</button>
+                  <button type="button" class="ai-chip" data-ai-prompt="Plan my monthly budget">Monthly budget</button>
+                  <button type="button" class="ai-chip" data-ai-prompt="Find my highest expense">Highest expense</button>
+                </div>
+              </div>
+
+              <div id="ai-chat-feed" class="ai-chat-feed" aria-live="polite"></div>
+
+              <form id="ai-chat-form" class="ai-input-box">
+                <input type="text" id="ai-chat-input" class="ai-input-box__field" placeholder="Ask about cashflow, budgets, or goals" autocomplete="off" />
+                <div class="ai-input-box__footer">
+                  <div class="ai-input-box__tags">
+                    <span class="ai-tag-pill">Local ledger</span>
+                  </div>
+                  <div class="ai-input-box__controls">
+                    <input type="file" id="ai-file-input" class="sr-only" accept=".csv,.json,.txt" />
+                    <button type="button" id="ai-attach-btn" class="icon-btn" title="Attach statement" aria-label="Attach statement">
+                      <i data-lucide="paperclip"></i>
+                    </button>
+                    <button type="submit" class="btn btn-lime btn-sm">
+                      <i data-lucide="arrow-up"></i>
+                      <span>Send</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </article>
+
+            <!-- Balance & Bank Cards Panel -->
+            <article class="panel">
+              <div class="panel__header panel__header--compact">
+                <h2 class="panel__title">Accounts</h2>
+                <a href="./pages/account.html" class="btn btn-ghost btn-sm">Manage</a>
+              </div>
+              <div class="cards-panel__total-label">Total balance</div>
+              <div id="cards-total-balance" class="cards-panel__total-value tabular-nums">₹0</div>
+              <div id="dashboard-bank-cards" class="bank-cards-row"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bottom 2-Column Row: Wide Cashflow + Recent Transactions -->
+        <section class="dashboard-lower" aria-label="Cashflow and Recent Transactions">
+          <!-- Cashflow Panel -->
+          <article class="panel">
+            <div class="panel__header panel__header--compact">
+              <h2 class="panel__title">Cashflow</h2>
+              <div id="cashflow-period-dropdown" class="dropdown">
+                <button type="button" class="dropdown__trigger">
+                  <span data-dropdown-label>This Year</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="dropdown__menu">
+                  <button type="button" class="dropdown__item is-selected" data-value="year">This Year</button>
+                  <button type="button" class="dropdown__item" data-value="quarter">This Quarter</button>
+                  <button type="button" class="dropdown__item" data-value="week">This Week</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cashflow-header-meta">
+              <div>
+                <div class="cashflow-total__label">Total balance</div>
+                <div id="cashflow-total-balance" class="cashflow-total__value tabular-nums">₹0</div>
+              </div>
+              <div class="cashflow-legend">
+                <span class="cashflow-legend__item">
+                  <span class="cashflow-legend__swatch" style="background:var(--color-dark-forest);"></span>
+                  Income
+                </span>
+                <span class="cashflow-legend__item">
+                  <span class="cashflow-legend__swatch" style="background:var(--color-lime);"></span>
+                  Expense
+                </span>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="cashflow-chart"></canvas>
+            </div>
+          </article>
+
+          <!-- Recent Transactions Panel -->
+          <article class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Recent transactions</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div id="recent-tx-period-dropdown" class="dropdown">
+                  <button type="button" class="dropdown__trigger">
+                    <span data-dropdown-label>This Month</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="dropdown__menu">
+                    <button type="button" class="dropdown__item is-selected" data-value="month">This Month</button>
+                    <button type="button" class="dropdown__item" data-value="week">This Week</button>
+                    <button type="button" class="dropdown__item" data-value="all">All Time</button>
+                  </div>
+                </div>
+                <a href="./pages/transactions.html" class="icon-btn" title="All Transactions" aria-label="All Transactions">
+                  <i data-lucide="sliders-horizontal"></i>
+                </a>
+              </div>
+            </div>
+
+            <div id="recent-transactions-table"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="finora-mobile-nav" class="mobile-nav" aria-label="Mobile Navigation"></nav>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.11/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- FINORA App -->
+  <script type="module" src="./js/app.js?v=2"></script>
+</body>
+</html>
