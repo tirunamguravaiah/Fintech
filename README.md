@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FINORA — Premium Financial Analytics & Money Management Dashboard
 
 FINORA is a frontend-only, multi-page financial analytics and personal money management web application built with **HTML5**, **CSS3**, **Vanilla JavaScript (ES6+ Modules)**, **Chart.js**, **GSAP**, **Lucide Icons**, **Day.js**, and **SweetAlert2**.
@@ -32,3 +33,6 @@ Then open `http://localhost:8080` in your browser.
 ## Deployment
 
 Deploy as a static site to **GitHub Pages**, **Netlify**, **Vercel**, or **Cloudflare Pages** by pointing the publish directory to the repository root (`/`). No build step is required.
+=======
+# Fintech
+>>>>>>> 06460bcf2b4e9c316d2c15dbfba99579da25aa2e
